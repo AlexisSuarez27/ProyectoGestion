@@ -31,3 +31,4 @@ La interfaz empieza con umbral 3. Cree `Router` con stock 2, consulte y active *
 La suite local se ejecutó con 65 pruebas verdes. Los flujos de GitHub Actions, PR con revisión externa, VM Ubuntu, Docker, Jenkins y Maven están preparados como configuración y guías reproducibles; no se declaran ejecutados hasta que el equipo adjunte sus URLs, capturas o logs reales en `docs/evidencias/`.
 
 La documentación de requisitos, cambio, configuración, línea base y promoción está en [`docs/`](docs/). El módulo Maven es independiente: no inicia ni reemplaza la API Node.
+# Registro de Equipos - Actualizado
