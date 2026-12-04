@@ -1,0 +1,19 @@
+{
+  "linea_base": "LB-PP1",
+  "estado": "plantilla: completar solo después de revisión",
+  "sha_main": "PENDIENTE",
+  "run_id_actions": "PENDIENTE",
+  "artefacto": "inventario-PENDIENTE.tar",
+  "image_id_canonico_archivo": "image-id.txt",
+  "ec": [
+    "EC-SRC-01:src/",
+    "EC-UI-01:public/",
+    "EC-TEST-01:test/",
+    "EC-MAN-01:package.json,package-lock.json",
+    "EC-CI-01:.github/workflows/ci.yml,Jenkinsfile",
+    "EC-DEP-01:Dockerfile,infra/",
+    "EC-DOC-01:docs/"
+  ],
+  "resultado_local": "npm ci; npm test: 65 passed",
+  "aprobacion": "PENDIENTE: requiere revisión externa real"
+}

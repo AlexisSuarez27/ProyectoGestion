@@ -1,0 +1,14 @@
+{
+  "name": "inventario-equipos-tecnologicos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API y cliente web volátiles para el inventario de equipos tecnológicos.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/app.js && node --check src/server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

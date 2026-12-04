@@ -1,0 +1,81 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const { createApp, validarEquipo, umbralDe, MAX_STOCK } = require('../src/app');
+
+async function servidor(revision = 'test') {
+  const server = http.createServer(createApp({ revision }));
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  return { base, close: () => new Promise((ok) => server.close(ok)) };
+}
+async function conServidor(fn) { const s = await servidor(); try { await fn(s.base); } finally { await s.close(); } }
+async function api(base, ruta, opciones) { const r = await fetch(base + ruta, opciones); return { status: r.status, type: r.headers.get('content-type'), body: await r.json() }; }
+const crear = (base, body) => api(base, '/equipos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
+test('01 salud informa revisión', () => conServidor(async (b) => { const r = await api(b, '/health'); assert.deepEqual(r.body, { estado: 'ok', revision: 'test' }); }));
+test('02 listado vacío devuelve arreglo', () => conServidor(async (b) => { const r = await api(b, '/equipos'); assert.equal(r.status, 200); assert.deepEqual(r.body, []); }));
+test('03 crea Router con 201', () => conServidor(async (b) => { const r = await crear(b, { nombre: 'Router', stock: 2 }); assert.equal(r.status, 201); assert.deepEqual(r.body, { id: 1, nombre: 'Router', stock: 2 }); }));
+test('04 los identificadores son consecutivos', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 1 }); const r = await crear(b, { nombre: 'B', stock: 2 }); assert.equal(r.body.id, 2); }));
+test('05 el listado conserva un alta', () => conServidor(async (b) => { await crear(b, { nombre: 'Router', stock: 2 }); assert.equal((await api(b, '/equipos?umbral=3')).body[0].nombre, 'Router'); }));
+test('06 acepta stock cero', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'Cable', stock: 0 })).status, 201)));
+test('07 acepta stock máximo', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'Servidor', stock: MAX_STOCK })).status, 201)));
+test('08 rechazo no agrega al inventario', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 1 }); await crear(b, { nombre: '', stock: 2 }); assert.equal((await api(b, '/equipos?umbral=9')).body.length, 1); }));
+test('09 rechaza nombre con espacio inicial', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: ' Router', stock: 2 })).body.error, 'NOMBRE_INVALIDO')));
+test('10 rechaza nombre solo espacios', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '   ', stock: 2 })).status, 400)));
+test('11 rechaza nombre numérico', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 7, stock: 2 })).status, 400)));
+test('12 rechaza 101 puntos Unicode', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'a'.repeat(101), stock: 2 })).status, 400)));
+test('13 rechaza cuerpo nulo', () => conServidor(async (b) => assert.equal((await crear(b, null)).body.error, 'CUERPO_INVALIDO')));
+test('14 rechaza arreglos', () => conServidor(async (b) => assert.equal((await crear(b, [])).status, 400)));
+test('15 rechaza cadena numérica', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A', stock: '2' })).body.error, 'STOCK_INVALIDO')));
+test('16 rechaza stock negativo', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A', stock: -1 })).status, 400)));
+test('17 rechaza stock decimal', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A', stock: 1.5 })).status, 400)));
+test('18 rechaza stock excedido', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A', stock: MAX_STOCK + 1 })).status, 400)));
+test('19 rechaza stock booleano', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A', stock: true })).status, 400)));
+test('20 rechaza stock ausente', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A' })).status, 400)));
+test('21 rechaza JSON malformado', () => conServidor(async (b) => { const r = await fetch(b + '/equipos', { method: 'POST', body: '{' }); assert.equal(r.status, 400); }));
+test('22 umbral predeterminado incluye cinco', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 5 }); assert.equal((await api(b, '/equipos')).body.length, 1); }));
+test('23 umbral predeterminado excluye seis', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 6 }); assert.equal((await api(b, '/equipos')).body.length, 0); }));
+test('24 umbral cero incluye cero', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 0 }); assert.equal((await api(b, '/equipos?umbral=0')).body.length, 1); }));
+test('25 umbral tres incluye Router dos', () => conServidor(async (b) => { await crear(b, { nombre: 'Router', stock: 2 }); assert.equal((await api(b, '/equipos?umbral=3')).body[0].nombre, 'Router'); }));
+test('26 umbral uno excluye Router dos', () => conServidor(async (b) => { await crear(b, { nombre: 'Router', stock: 2 }); assert.deepEqual((await api(b, '/equipos?umbral=1')).body, []); }));
+test('27 acepta umbral máximo', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: MAX_STOCK }); assert.equal((await api(b, `/equipos?umbral=${MAX_STOCK}`)).body.length, 1); }));
+test('28 rechaza cero con relleno', () => conServidor(async (b) => assert.equal((await api(b, '/equipos?umbral=03')).status, 400)));
+test('29 rechaza signo más', () => conServidor(async (b) => assert.equal((await api(b, '/equipos?umbral=+3')).status, 400)));
+test('30 rechaza umbral decimal', () => conServidor(async (b) => assert.equal((await api(b, '/equipos?umbral=3.0')).status, 400)));
+test('31 rechaza umbral negativo', () => conServidor(async (b) => assert.equal((await api(b, '/equipos?umbral=-1')).status, 400)));
+test('32 rechaza umbral repetido', () => conServidor(async (b) => assert.equal((await api(b, '/equipos?umbral=1&umbral=2')).status, 400)));
+test('33 rechaza umbral mayor al máximo', () => conServidor(async (b) => assert.equal((await api(b, '/equipos?umbral=2147483648')).status, 400)));
+test('34 parámetros ajenos conservan predeterminado', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 5 }); assert.equal((await api(b, '/equipos?x=1')).body.length, 1); }));
+test('35 ruta inexistente devuelve 404', () => conServidor(async (b) => assert.equal((await api(b, '/no-existe')).status, 404)));
+test('36 raíz entrega interfaz', () => conServidor(async (b) => { const r = await fetch(b + '/'); assert.match(await r.text(), /Inventario de equipos/); }));
+test('37 JavaScript de interfaz se publica', () => conServidor(async (b) => { const r = await fetch(b + '/app.js'); assert.equal(r.status, 200); assert.match(await r.text(), /solo-bajo/); }));
+test('38 creación declara JSON', () => conServidor(async (b) => assert.match((await crear(b, { nombre: 'A', stock: 1 })).type, /application\/json/)));
+test('39 lista conserva el orden de alta', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 1 }); await crear(b, { nombre: 'B', stock: 2 }); assert.deepEqual((await api(b, '/equipos?umbral=2')).body.map((x) => x.nombre), ['A', 'B']); }));
+test('40 acepta 100 emojis', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '😀'.repeat(100), stock: 1 })).status, 201)));
+test('41 rechaza 101 emojis', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '😀'.repeat(101), stock: 1 })).status, 400)));
+test('42 rechaza tab exterior', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '\tA', stock: 1 })).status, 400)));
+test('43 rechaza salto exterior', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A\n', stock: 1 })).status, 400)));
+test('44 rechaza stock nulo', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A', stock: null })).status, 400)));
+test('45 rechaza objeto vacío', () => conServidor(async (b) => assert.equal((await crear(b, {})).status, 400)));
+test('46 instancias empiezan aisladas', async () => { const a = await servidor(); const b = await servidor(); try { await crear(a.base, { nombre: 'A', stock: 1 }); assert.deepEqual((await api(b.base, '/equipos')).body, []); } finally { await a.close(); await b.close(); } });
+test('47 rechazo posterior conserva producto previo', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 1 }); await crear(b, { nombre: ' B', stock: 2 }); assert.equal((await api(b, '/equipos?umbral=1')).body[0].nombre, 'A'); }));
+test('48 no acepta método PUT', () => conServidor(async (b) => { const r = await fetch(b + '/equipos', { method: 'PUT' }); assert.equal(r.status, 404); }));
+test('49 salud no equivale a aceptación funcional', () => conServidor(async (b) => { assert.equal((await api(b, '/health')).status, 200); assert.deepEqual((await api(b, '/equipos')).body, []); }));
+test('50 URL de salud no admite solo POST', () => conServidor(async (b) => { const r = await fetch(b + '/health', { method: 'POST' }); assert.equal(r.status, 404); }));
+
+test('51 validar acepta borde inferior', () => assert.equal(validarEquipo({ nombre: 'A', stock: 0 }).value.stock, 0));
+test('52 validar acepta borde superior', () => assert.equal(validarEquipo({ nombre: 'A', stock: MAX_STOCK }).value.stock, MAX_STOCK));
+test('53 validar no recorta silenciosamente', () => assert.ok(validarEquipo({ nombre: ' A', stock: 1 }).error));
+test('54 validar rechaza longitud cero', () => assert.ok(validarEquipo({ nombre: '', stock: 1 }).error));
+test('55 validar rechaza Infinity', () => assert.ok(validarEquipo({ nombre: 'A', stock: Infinity }).error));
+test('56 validar rechaza NaN', () => assert.ok(validarEquipo({ nombre: 'A', stock: NaN }).error));
+test('57 umbral ausente es cinco', () => assert.equal(umbralDe(new URLSearchParams()).value, 5));
+test('58 umbral uno es válido', () => assert.equal(umbralDe(new URLSearchParams('umbral=1')).value, 1));
+test('59 umbral vacío es inválido', () => assert.ok(umbralDe(new URLSearchParams('umbral=')).error));
+test('60 umbral exponencial es inválido', () => assert.ok(umbralDe(new URLSearchParams('umbral=1e2')).error));
+test('61 umbral con espacio es inválido', () => assert.ok(umbralDe(new URLSearchParams('umbral= 1')).error));
+test('62 umbral repetido es inválido', () => assert.ok(umbralDe(new URLSearchParams('umbral=1&umbral=1')).error));
+test('63 máximo publicado es exacto', () => assert.equal(MAX_STOCK, 2147483647));
+test('64 interfaz inicia con umbral tres', () => assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/index.html'), 'utf8'), /id="umbral" value="3"/));
+test('65 interfaz conserva el control Solo stock bajo', () => assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/index.html'), 'utf8'), /id="solo-bajo"/));
