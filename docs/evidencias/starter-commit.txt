@@ -1,0 +1,1 @@
+9050fe9 feat: commit inicial del proyecto de gestión de configuración
