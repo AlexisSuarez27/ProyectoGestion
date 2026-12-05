@@ -1,19 +1,101 @@
 {
   "linea_base": "LB-PP1",
-  "estado": "candidato_corregido_pendiente_ci_remoto_y_revision_externa",
-  "sha_main": "PENDIENTE: completar con SHA del repositorio GitHub",
-  "run_id_actions": "PENDIENTE (requiere push a GitHub)",
-  "artefacto": "PENDIENTE: generar desde el SHA de main",
-  "image_id_canonico_archivo": "image-id.txt (generado por build-artifact.sh)",
-  "ec": [
-    "EC-SRC-01:src/",
-    "EC-UI-01:public/",
-    "EC-TEST-01:test/",
-    "EC-MAN-01:package.json,package-lock.json,.env.example",
-    "EC-CI-01:.github/workflows/ci.yml",
-    "EC-DEP-01:Dockerfile,infra/",
-    "EC-DOC-01:docs/,evidence/"
+  "estado": "cerrada_con_limites_declarados",
+  "equipo": [
+    "Jorge Suárez Valarezo",
+    "Alberto Solís Pino",
+    "Alex García Herrera",
+    "Nicole Lema Yaguari"
   ],
-  "resultado_local": "Referencia corregida: npm run check; npm test: 65 passed",
-  "aprobacion": "PENDIENTE: requiere revisión externa real o registro docente de demostración unipersonal"
+  "repositorio": "https://github.com/AlexisSuarez27/ProyectoGestion",
+  "sha_main_candidato": "d8f573a3104ba0e9b3dc39da7c8f4f2c19a05939",
+  "run_id_actions": "47482732996",
+  "url_actions": "https://github.com/AlexisSuarez27/ProyectoGestion/actions/runs/47482732996",
+  "pr_feature_develop": "https://github.com/AlexisSuarez27/ProyectoGestion/pull/1",
+  "pr_develop_main": "https://github.com/AlexisSuarez27/ProyectoGestion/pull/2",
+  "artefacto": "inventario-d8f573a3104ba0e9b3dc39da7c8f4f2c19a05939.tar",
+  "artefacto_sha256": "7bbc49604fe7479d00298b45b009dc45711052981846e96c4ef795953d34ca6f",
+  "image_id_canonico": "sha256:73cb43671aaa0bdb0335c0161edd093684f788baefdbfb19d9a746c1ab04c566",
+  "image_id_archivo": "evidence/logs/image-id.txt",
+  "resultado_local": "npm ci; npm run check; npm test: 65 pass, 0 fail (incluye CHG-002)",
+  "aprobacion": "PR #1 y #2 fusionados por su autor (Jorge Suárez Valarezo) sin revisión independiente; decisión docente pendiente",
+  "no_disponible": [
+    "log npm test del starter 9050fe9",
+    "log rojo real del 404 intencional",
+    "log verde del commit de 63 pruebas"
+  ],
+  "nota": "Los hashes corresponden a los archivos de esta entrega. Respecto al commit d8f573a cambian src/app.js y test/api.test.js (CHG-002), además de documentación, .gitattributes, .gitignore, promote.sh y el renombrado inventory-maven → inventario-maven; public/ y package*.json no cambian.",
+  "ec": {
+    "EC-REQ-01": {
+      "docs/ers.md": "6b1ef34d32dd9e52f33c831d4cb1422d197f8d1426b19a5c071444f9c343cad9"
+    },
+    "EC-DIS-01": {
+      "docs/diseno-contrato.md": "e1645eecfdc0800db4296afa4d8261f528c992a7fdafb2b588d15d3ceb5cf48b"
+    },
+    "EC-SRC-01": {
+      "src/app.js": "af5a6214613af6d370092645a0c3c1aa709bc49bc46691fe56335b15336fad9e",
+      "src/server.js": "b2d98a3ecaf29a06de29dd7c06eb0e9ab24bb2cd6536a86037c1e4b81b3377a4"
+    },
+    "EC-UI-01": {
+      "public/app.js": "5b34c94d0e77164cec74ee41b991334180f3494092dbb35a6d6c42af8d47a80d",
+      "public/index.html": "3cdf30a0c8a71f5ea71ec85e021ebe604d9a85aefb89e9b5bcadbacadfd4ef48"
+    },
+    "EC-TEST-01": {
+      "test/api.test.js": "c04bfcaa923667450aec7a0c52442fe9bfc17066d9850f79b8790c426b54452e"
+    },
+    "EC-MAN-01": {
+      "package.json": "57e04900bff43625f4f25f4c7f906e71cf0cac343c88fc6127357d30dd362c02",
+      "package-lock.json": "e5219c6b7f6f0147a47afda108308466432784fffab8e8d2b4c11ec025dfe94e",
+      ".env.example": "67232792ac3f7e1d3b443ebba514c4369c20e6c45ae40fbcf569b16f97e057af"
+    },
+    "EC-CI-01": {
+      ".github/workflows/ci.yml": "267b455b2d75e97460637400262c9354e0e8305c2ed82f271ca3487f37d60851",
+      "Jenkinsfile": "47ddc03cb762730fa4eb4701f8d15e35c66a94321ef64cbc72c14eef5435c43b"
+    },
+    "EC-DEP-01": {
+      "Dockerfile": "20edd8c62a3302dec647f8b2d34d0c19c19064ad38186badd90dc95d64a3e525",
+      "infra/build-artifact.sh": "ffbcf9cdfa3fe9064bc2a2b473e4b259381ea429254d199c42e114f87516d0a5",
+      "infra/promote.sh": "9d63c71a1ae850aeccfb675dab4f205c3f8fa6d17e26be1e13f25d03b2c7b915"
+    },
+    "EC-MVN-01": {
+      "inventario-maven/README.md": "92f074618c4e14decee29aa0ba0a93b08e59f97729c4ee6d2520995fd77528e7",
+      "inventario-maven/pom.xml": "f67d4612f1219883c3b720a7d79dca5683584af6daf31a43c1a1dbd45115e997",
+      "inventario-maven/src/test/java/ec/ug/inventario/InventarioMavenTest.java": "73b990152cd88ac7e0c4003216c4dc6c3fb9a0206eb4a23e4c9140156a0fcec4",
+      "inventario-maven/src/main/java/ec/ug/inventario/InventarioMaven.java": "e7ff211067ffaf54cc8f1374469151916471a52d09e663e4041c4e3223718b26"
+    },
+    "EC-CAT-01": {
+      "docs/catalogo-ec.md": "ca4bd06e206e4eaa60b127e0dc89d2d419e7cf232812b745d8c1726898893871"
+    },
+    "EC-PLAN-01": {
+      "docs/plan-gcs.md": "d8dfd434350ebcae49317aed98ea78e0017a0e2f4949c3134471c089d3fe1292"
+    },
+    "EC-CHG-001": {
+      "docs/chg-001.md": "d073805341d211d2eae0cb269eae51479caf462e88d925af8a194a4b2c25e9a8"
+    },
+    "EC-CHG-002": {
+      "docs/chg-002.md": "c75e028d0a160befadf09ecee800fbb402d180f400d408d0dbb0f1621118ad7b"
+    },
+    "EC-MAT-01": {
+      "docs/matriz-rf-prueba-resultado.md": "9eb5802395a2cbc45dbef6bed4e4946a1ddf29ff9abf81e824efbd1c1b96fd16"
+    },
+    "EC-ACTA-01": {
+      "docs/acta-revision-lb-pp1.md": "917425258be65b0bade685df8edbf09e28e03e5311328c52b4b6602b410f6a35"
+    },
+    "EC-PROC-01": {
+      "docs/procedimiento-pr-y-ci.md": "b20c2adefd4eda84fa690fb04d3dde0c038823728f59e1229c4ab08cafacddb6"
+    },
+    "EC-DEP-02": {
+      "docs/promocion-y-recuperacion.md": "0116ec31c7eb53ae76b1447818d1065c70969718740b16143a34743086e42a3c"
+    }
+  },
+  "artefacto_origen": "tar descargado del artefacto de la ejecución #6 de GitHub Actions",
+  "commit_d8f573a": "commit directo a main (evento push) que corrige CRLF; primer push a main con job artefacto exitoso",
+  "cambio_posterior_a_linea_base": {
+    "id": "CHG-002",
+    "archivos": [
+      "src/app.js",
+      "test/api.test.js"
+    ],
+    "estado": "pendiente de commit, PR, CI y promoción; no cubierto por run_id 47482732996 ni por los recibos"
+  }
 }

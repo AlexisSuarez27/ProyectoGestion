@@ -2,7 +2,7 @@
 
 ## RF-01: crear producto
 
-`POST /productos` recibe `{nombre,stock}`. Si es válido devuelve 201 y `{id,nombre,stock}`. Nombre: string, `trim` idéntico, 1–100 puntos Unicode. Stock: número entero JSON entre 0 y 2147483647, sin conversión de tipos. Un rechazo devuelve 400 documentado y no agrega registros.
+`POST /productos` recibe `{nombre,stock}`. Si es válido devuelve 201 y `{id,nombre,stock}`. Nombre: string; se aplica `trim` y el resultado debe tener 1–100 puntos Unicode (se guarda y devuelve sin espacios externos). Stock: número entero JSON entre 0 y 2147483647, sin conversión de tipos. Un rechazo devuelve 400 documentado y no agrega registros.
 
 ## RF-02: listar productos
 
@@ -15,3 +15,8 @@
 ## No requisitos y errores
 
 No hay precio, SKU, ventas, inicio de sesión ni persistencia. `400` devuelve `{error,mensaje}` para JSON, cuerpo, nombre, stock o umbral inválido; rutas no existentes devuelven 404. `GET /health` indica proceso y revisión, no aceptación funcional.
+
+## Notas de contrato
+
+- Nombre: el servidor recorta espacios exteriores y acepta (CHG-002). Vacío o solo espacios se rechaza con 400 `NOMBRE_INVALIDO`.
+- No existen rutas alias: solo `POST /productos`, `GET /productos` y `GET /productos/stock-bajo` (más `GET /health` y archivos de interfaz).

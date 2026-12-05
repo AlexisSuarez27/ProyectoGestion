@@ -1,3 +1,6 @@
 Loaded image: inventario:b6280d9
-582f3eb7f6be13ce190c7f7488691f83ae3f460f806a2c2c6fa1bbdcf4678d72
+inventario-produccion
+394d8ba49544c26862c311c5e6aa7c092b74c5d6be8f7a55d44062e03fc5c52d
 curl: (56) Recv failure: Conexión reinicializada por la máquina remota
+== health tras el rollback (sáb 05 dic 2026 11:39:14 -05)
+{"estado":"ok","revision":"b6280d9"}

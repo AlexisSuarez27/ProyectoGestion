@@ -1,4 +1,6 @@
-Loaded image: inventario:b6280d9
+Loaded image: inventario:d8f573a3104ba0e9b3dc39da7c8f4f2c19a05939
 inventario-staging
-df303036738f9db58dbc7975920b8b23d1e748e21731dba48b8a74b5d29b35be
+dc55963fbb93ffbafe91afeb74a75492f7cd745c4cfb5cd0ecaf582d9b43ed83
 curl: (56) Recv failure: Conexión reinicializada por la máquina remota
+== health tras la promoción (sáb 05 dic 2026 11:30:57 -05)
+{"estado":"ok","revision":"d8f573a3104ba0e9b3dc39da7c8f4f2c19a05939"}
