@@ -1,0 +1,14 @@
+== /health
+{"estado":"ok","revision":"b6280d9"}
+== POST Router stock 2
+{"error":"NO_ENCONTRADO"} [HTTP 404]
+== GET /productos
+{"error":"NO_ENCONTRADO"}
+== umbral=3 (incluye Router)
+{"error":"NO_ENCONTRADO"}
+== umbral=1 (excluye Router)
+{"error":"NO_ENCONTRADO"}
+== POST inválido (stock texto)
+{"error":"NO_ENCONTRADO"} [HTTP 404]
+== GET /productos (sin cambios)
+{"error":"NO_ENCONTRADO"}

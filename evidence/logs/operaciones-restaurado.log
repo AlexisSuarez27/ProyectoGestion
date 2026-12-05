@@ -1,0 +1,14 @@
+== /health
+{"estado":"ok","revision":"d8f573a3104ba0e9b3dc39da7c8f4f2c19a05939"}
+== POST Router stock 2
+{"id":1,"nombre":"Router","stock":2} [HTTP 201]
+== GET /productos
+[{"id":1,"nombre":"Router","stock":2}]
+== umbral=3 (incluye Router)
+[{"id":1,"nombre":"Router","stock":2}]
+== umbral=1 (excluye Router)
+[]
+== POST inválido (stock texto)
+{"error":"STOCK_INVALIDO","mensaje":"stock debe ser un entero entre 0 y 2147483647, sin coerción."} [HTTP 400]
+== GET /productos (sin cambios)
+[{"id":1,"nombre":"Router","stock":2}]

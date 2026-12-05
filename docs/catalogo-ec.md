@@ -8,7 +8,9 @@
 | EC-MAN-01 | Manifiestos/bloqueo | `package*.json` | Jorge Suárez Valarezo | `npm ci` |
 | EC-CI-01 | Pipelines | `.github/`, `Jenkinsfile` | Jorge Suárez Valarezo | ejecución real |
 | EC-DEP-01 | Imagen/promoción | `Dockerfile`, `infra/` | Alberto Solís Pino | digest/recibo |
-| EC-MVN-01 | Módulo independiente | `inventory-maven/` | Nicole Lema Yaguari | Maven local |
-| EC-DOC-01 | Expediente | `docs/` | Alex García Herrera | revisión |
+| EC-MVN-01 | Módulo independiente | `inventario-maven/` | Nicole Lema Yaguari | Maven local |
+| EC-DOC-01 | Expediente (ERS, diseño, CHG, actas, evidencias) | `docs/`, `evidence/` | Alex García Herrera | revisión cruzada de los cuatro |
 
 Se versionan fuentes, manifiestos, bloqueos, pruebas, recursos y documentos con rutas relativas. Se excluyen `node_modules`, cachés, secretos y resultados generados. Un candidato se identifica con SHA y manifiesto; una etiqueta no sustituye revisión y aprobación.
+
+Responsable inicial indica quién abrió el elemento; los cuatro integrantes revisan todos los EC. Normalización de fin de línea: `.gitattributes`.
