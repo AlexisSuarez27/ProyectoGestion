@@ -1,0 +1,1 @@
+DIFERENTE contenedor -> estado volátil perdido

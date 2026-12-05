@@ -9,4 +9,4 @@ No sustituya evidencia real por texto. Añada aquí, con fecha y responsable:
 - capturas Router/2 con umbral 3 y 1, y rollback/restauración;
 - log de Jenkins y Maven cuando correspondan al PP2.
 
-Indique siempre si la evidencia es ejecución real, suministrada, simulación o pendiente. Actualmente esta carpeta solo contiene la guía: el resto está pendiente de la VM, GitHub y Jenkins.
+Indique siempre si la evidencia es ejecución real, suministrada, simulación o pendiente. Las evidencias reales ejecutadas en la VM Ubuntu 24.04 (starter, Docker, staging 3001, producción 3002, rollback y capturas) se encuentran en la carpeta `evidence/` y su índice en `evidence/acta-evidencias.md`. Quedan pendientes las evidencias remotas de GitHub Actions y PRs.

@@ -1,0 +1,63 @@
+name: CI Inventario PP1
+
+on:
+  push:
+    branches: [develop, main, 'feature/**']
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  verificacion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar dependencias desde lockfile
+        run: npm ci
+
+      - name: Verificar sintaxis
+        run: npm run check
+
+      - name: Ejecutar suite de pruebas
+        run: npm test
+
+  artefacto:
+    needs: verificacion
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Construir imagen y generar tar + image-id.txt
+        run: |
+          chmod +x infra/build-artifact.sh
+          ./infra/build-artifact.sh "${{ github.sha }}"
+
+      - name: Publicar artefacto de main
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventario-${{ github.sha }}
+          path: |
+            inventario-${{ github.sha }}.tar
+            image-id.txt
+            artifact-ref.txt
+
+  maven-independiente:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B test
+        working-directory: inventory-maven

@@ -1,0 +1,2 @@
+NAMES                            IMAGE                STATUS         PORTS
+inventario-produccion-rollback   inventario:b6280d9   Up 8 seconds   0.0.0.0:3002->3001/tcp, [::]:3002->3001/tcp

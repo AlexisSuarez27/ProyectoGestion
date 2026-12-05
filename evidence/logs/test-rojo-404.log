@@ -1,0 +1,335 @@
+TAP version 13
+# Subtest: 01 salud informa revisión
+ok 1 - 01 salud informa revisión # SKIP test name does not match pattern
+  ---
+  duration_ms: 5.166606
+  ...
+# Subtest: 02 listado vacío devuelve arreglo
+ok 2 - 02 listado vacío devuelve arreglo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.803743
+  ...
+# Subtest: 03 crea Router con 201
+ok 3 - 03 crea Router con 201 # SKIP test name does not match pattern
+  ---
+  duration_ms: 11.935533
+  ...
+# Subtest: 04 los identificadores son consecutivos
+ok 4 - 04 los identificadores son consecutivos # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.430168
+  ...
+# Subtest: 05 el listado conserva un alta
+ok 5 - 05 el listado conserva un alta # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.495613
+  ...
+# Subtest: 06 acepta stock cero
+ok 6 - 06 acepta stock cero # SKIP test name does not match pattern
+  ---
+  duration_ms: 1.39478
+  ...
+# Subtest: 07 acepta stock máximo
+ok 7 - 07 acepta stock máximo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.458395
+  ...
+# Subtest: 08 rechazo no agrega al inventario
+ok 8 - 08 rechazo no agrega al inventario # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.473858
+  ...
+# Subtest: 09 rechaza nombre con espacio inicial
+ok 9 - 09 rechaza nombre con espacio inicial # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.50444
+  ...
+# Subtest: 10 rechaza nombre solo espacios
+ok 10 - 10 rechaza nombre solo espacios # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.926086
+  ...
+# Subtest: 11 rechaza nombre numérico
+ok 11 - 11 rechaza nombre numérico # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.335393
+  ...
+# Subtest: 12 rechaza 101 puntos Unicode
+ok 12 - 12 rechaza 101 puntos Unicode # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.467161
+  ...
+# Subtest: 13 rechaza cuerpo nulo
+ok 13 - 13 rechaza cuerpo nulo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.304654
+  ...
+# Subtest: 14 rechaza arreglos
+ok 14 - 14 rechaza arreglos # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.784769
+  ...
+# Subtest: 15 rechaza cadena numérica
+ok 15 - 15 rechaza cadena numérica # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.305013
+  ...
+# Subtest: 16 rechaza stock negativo
+ok 16 - 16 rechaza stock negativo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.966424
+  ...
+# Subtest: 17 rechaza stock decimal
+ok 17 - 17 rechaza stock decimal # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.451593
+  ...
+# Subtest: 18 rechaza stock excedido
+ok 18 - 18 rechaza stock excedido # SKIP test name does not match pattern
+  ---
+  duration_ms: 1.216313
+  ...
+# Subtest: 19 rechaza stock booleano
+ok 19 - 19 rechaza stock booleano # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.554845
+  ...
+# Subtest: 20 rechaza stock ausente
+ok 20 - 20 rechaza stock ausente # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.634296
+  ...
+# Subtest: 21 rechaza JSON malformado
+ok 21 - 21 rechaza JSON malformado # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.256616
+  ...
+# Subtest: 22 umbral predeterminado incluye cinco
+ok 22 - 22 umbral predeterminado incluye cinco # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.248047
+  ...
+# Subtest: 23 umbral predeterminado excluye seis
+ok 23 - 23 umbral predeterminado excluye seis # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.367738
+  ...
+# Subtest: 24 umbral cero incluye cero
+ok 24 - 24 umbral cero incluye cero # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.228688
+  ...
+# Subtest: 25 umbral tres incluye Router dos
+ok 25 - 25 umbral tres incluye Router dos # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.212458
+  ...
+# Subtest: 26 umbral uno excluye Router dos
+ok 26 - 26 umbral uno excluye Router dos # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.20404
+  ...
+# Subtest: 27 acepta umbral máximo
+ok 27 - 27 acepta umbral máximo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.205901
+  ...
+# Subtest: 28 rechaza cero con relleno
+ok 28 - 28 rechaza cero con relleno # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.217657
+  ...
+# Subtest: 29 rechaza signo más
+ok 29 - 29 rechaza signo más # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2082
+  ...
+# Subtest: 30 rechaza umbral decimal
+ok 30 - 30 rechaza umbral decimal # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.183277
+  ...
+# Subtest: 31 rechaza umbral negativo
+ok 31 - 31 rechaza umbral negativo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.224358
+  ...
+# Subtest: 32 rechaza umbral repetido
+ok 32 - 32 rechaza umbral repetido # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.723634
+  ...
+# Subtest: 33 rechaza umbral mayor al máximo
+ok 33 - 33 rechaza umbral mayor al máximo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.552358
+  ...
+# Subtest: 34 parámetros ajenos conservan predeterminado
+ok 34 - 34 parámetros ajenos conservan predeterminado # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.309586
+  ...
+# Subtest: 35 ruta inexistente devuelve 404
+ok 35 - 35 ruta inexistente devuelve 404
+  ---
+  duration_ms: 744.590352
+  ...
+# Subtest: 36 raíz entrega interfaz
+ok 36 - 36 raíz entrega interfaz # SKIP test name does not match pattern
+  ---
+  duration_ms: 16.223767
+  ...
+# Subtest: 37 JavaScript de interfaz se publica
+ok 37 - 37 JavaScript de interfaz se publica # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.410889
+  ...
+# Subtest: 38 creación declara JSON
+ok 38 - 38 creación declara JSON # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.256765
+  ...
+# Subtest: 39 lista conserva el orden de alta
+ok 39 - 39 lista conserva el orden de alta # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.726769
+  ...
+# Subtest: 40 acepta 100 emojis
+ok 40 - 40 acepta 100 emojis # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.317742
+  ...
+# Subtest: 41 rechaza 101 emojis
+ok 41 - 41 rechaza 101 emojis # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.323158
+  ...
+# Subtest: 42 rechaza tab exterior
+ok 42 - 42 rechaza tab exterior # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.44949
+  ...
+# Subtest: 43 rechaza salto exterior
+ok 43 - 43 rechaza salto exterior # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.322713
+  ...
+# Subtest: 44 rechaza stock nulo
+ok 44 - 44 rechaza stock nulo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.356683
+  ...
+# Subtest: 45 rechaza objeto vacío
+ok 45 - 45 rechaza objeto vacío # SKIP test name does not match pattern
+  ---
+  duration_ms: 4.810232
+  ...
+# Subtest: 46 instancias empiezan aisladas
+ok 46 - 46 instancias empiezan aisladas # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.373888
+  ...
+# Subtest: 47 rechazo posterior conserva producto previo
+ok 47 - 47 rechazo posterior conserva producto previo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.209579
+  ...
+# Subtest: 48 no acepta método PUT
+ok 48 - 48 no acepta método PUT # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.214739
+  ...
+# Subtest: 49 salud no equivale a aceptación funcional
+ok 49 - 49 salud no equivale a aceptación funcional # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.489793
+  ...
+# Subtest: 50 URL de salud no admite solo POST
+ok 50 - 50 URL de salud no admite solo POST # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.297143
+  ...
+# Subtest: 51 validar acepta borde inferior
+ok 51 - 51 validar acepta borde inferior # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.207661
+  ...
+# Subtest: 52 validar acepta borde superior
+ok 52 - 52 validar acepta borde superior # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.228626
+  ...
+# Subtest: 53 validar no recorta silenciosamente
+ok 53 - 53 validar no recorta silenciosamente # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.185604
+  ...
+# Subtest: 54 validar rechaza longitud cero
+ok 54 - 54 validar rechaza longitud cero # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.20259
+  ...
+# Subtest: 55 validar rechaza Infinity
+ok 55 - 55 validar rechaza Infinity # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.18879
+  ...
+# Subtest: 56 validar rechaza NaN
+ok 56 - 56 validar rechaza NaN # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.326122
+  ...
+# Subtest: 57 umbral ausente es cinco
+ok 57 - 57 umbral ausente es cinco # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.282191
+  ...
+# Subtest: 58 umbral uno es válido
+ok 58 - 58 umbral uno es válido # SKIP test name does not match pattern
+  ---
+  duration_ms: 97.603606
+  ...
+# Subtest: 59 umbral vacío es inválido
+ok 59 - 59 umbral vacío es inválido # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.365733
+  ...
+# Subtest: 60 umbral exponencial es inválido
+ok 60 - 60 umbral exponencial es inválido # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.192619
+  ...
+# Subtest: 61 umbral con espacio es inválido
+ok 61 - 61 umbral con espacio es inválido # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.171829
+  ...
+# Subtest: 62 umbral repetido es inválido
+ok 62 - 62 umbral repetido es inválido # SKIP test name does not match pattern
+  ---
+  duration_ms: 2.279893
+  ...
+# Subtest: 63 máximo publicado es exacto
+ok 63 - 63 máximo publicado es exacto # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.825215
+  ...
+# Subtest: 64 interfaz inicia con umbral tres
+ok 64 - 64 interfaz inicia con umbral tres # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.260936
+  ...
+# Subtest: 65 interfaz conserva el control Solo stock bajo
+ok 65 - 65 interfaz conserva el control Solo stock bajo # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.220835
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 64
+# todo 0
+# duration_ms 2566.694375

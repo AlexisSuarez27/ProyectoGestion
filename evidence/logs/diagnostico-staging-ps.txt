@@ -1,0 +1,2 @@
+NAMES                STATUS              PORTS                                         IMAGE
+inventario-staging   Up About a minute   0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp   inventario:b6280d9
