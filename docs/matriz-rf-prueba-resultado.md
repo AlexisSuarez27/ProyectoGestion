@@ -7,4 +7,4 @@
 | RF-03 umbral y UI | 22–37, 57–65 | 20 verdes | demostración pendiente |
 | Salud/estático | 01, 35–37, 50 | 5 verdes | VM pendiente |
 
-Ejecución local realizada: `npm ci`, `npm test` → 65/65. El total por fila se superpone deliberadamente porque varias pruebas cubren más de un requisito.
+La referencia corregida contiene 65 pruebas; la ejecución debe adjuntarse en la evidencia del SHA entregado. El total por fila se superpone deliberadamente porque varias pruebas cubren más de un requisito.

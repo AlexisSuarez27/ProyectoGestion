@@ -1,0 +1,130 @@
+# Subtest: 01 salud informa revisión
+ok 1 - 01 salud informa revisión # SKIP test name does not match pattern
+# Subtest: 02 listado vacío devuelve arreglo
+ok 2 - 02 listado vacío devuelve arreglo # SKIP test name does not match pattern
+# Subtest: 03 crea Router con 201
+ok 3 - 03 crea Router con 201 # SKIP test name does not match pattern
+# Subtest: 04 los identificadores son consecutivos
+ok 4 - 04 los identificadores son consecutivos # SKIP test name does not match pattern
+# Subtest: 05 el listado conserva un alta
+ok 5 - 05 el listado conserva un alta # SKIP test name does not match pattern
+# Subtest: 06 acepta stock cero
+ok 6 - 06 acepta stock cero # SKIP test name does not match pattern
+# Subtest: 07 acepta stock máximo
+ok 7 - 07 acepta stock máximo # SKIP test name does not match pattern
+# Subtest: 08 rechazo no agrega al inventario
+ok 8 - 08 rechazo no agrega al inventario # SKIP test name does not match pattern
+# Subtest: 09 rechaza nombre con espacio inicial
+ok 9 - 09 rechaza nombre con espacio inicial # SKIP test name does not match pattern
+# Subtest: 10 rechaza nombre solo espacios
+ok 10 - 10 rechaza nombre solo espacios # SKIP test name does not match pattern
+# Subtest: 11 rechaza nombre numérico
+ok 11 - 11 rechaza nombre numérico # SKIP test name does not match pattern
+# Subtest: 12 rechaza 101 puntos Unicode
+ok 12 - 12 rechaza 101 puntos Unicode # SKIP test name does not match pattern
+# Subtest: 13 rechaza cuerpo nulo
+ok 13 - 13 rechaza cuerpo nulo # SKIP test name does not match pattern
+# Subtest: 14 rechaza arreglos
+ok 14 - 14 rechaza arreglos # SKIP test name does not match pattern
+# Subtest: 15 rechaza cadena numérica
+ok 15 - 15 rechaza cadena numérica # SKIP test name does not match pattern
+# Subtest: 16 rechaza stock negativo
+ok 16 - 16 rechaza stock negativo # SKIP test name does not match pattern
+# Subtest: 17 rechaza stock decimal
+ok 17 - 17 rechaza stock decimal # SKIP test name does not match pattern
+# Subtest: 18 rechaza stock excedido
+ok 18 - 18 rechaza stock excedido # SKIP test name does not match pattern
+# Subtest: 19 rechaza stock booleano
+ok 19 - 19 rechaza stock booleano # SKIP test name does not match pattern
+# Subtest: 20 rechaza stock ausente
+ok 20 - 20 rechaza stock ausente # SKIP test name does not match pattern
+# Subtest: 21 rechaza JSON malformado
+ok 21 - 21 rechaza JSON malformado # SKIP test name does not match pattern
+# Subtest: 22 umbral predeterminado incluye cinco
+ok 22 - 22 umbral predeterminado incluye cinco # SKIP test name does not match pattern
+# Subtest: 23 umbral predeterminado excluye seis
+ok 23 - 23 umbral predeterminado excluye seis # SKIP test name does not match pattern
+# Subtest: 24 umbral cero incluye cero
+ok 24 - 24 umbral cero incluye cero # SKIP test name does not match pattern
+# Subtest: 25 umbral tres incluye Router dos
+ok 25 - 25 umbral tres incluye Router dos # SKIP test name does not match pattern
+# Subtest: 26 umbral uno excluye Router dos
+ok 26 - 26 umbral uno excluye Router dos # SKIP test name does not match pattern
+# Subtest: 27 acepta umbral máximo
+ok 27 - 27 acepta umbral máximo # SKIP test name does not match pattern
+# Subtest: 28 rechaza cero con relleno
+ok 28 - 28 rechaza cero con relleno # SKIP test name does not match pattern
+# Subtest: 29 rechaza signo más
+ok 29 - 29 rechaza signo más # SKIP test name does not match pattern
+# Subtest: 30 rechaza umbral decimal
+ok 30 - 30 rechaza umbral decimal # SKIP test name does not match pattern
+# Subtest: 31 rechaza umbral negativo
+ok 31 - 31 rechaza umbral negativo # SKIP test name does not match pattern
+# Subtest: 32 rechaza umbral repetido
+ok 32 - 32 rechaza umbral repetido # SKIP test name does not match pattern
+# Subtest: 33 rechaza umbral mayor al máximo
+ok 33 - 33 rechaza umbral mayor al máximo # SKIP test name does not match pattern
+# Subtest: 34 parámetros ajenos conservan predeterminado
+ok 34 - 34 parámetros ajenos conservan predeterminado # SKIP test name does not match pattern
+# Subtest: 35 ruta inexistente devuelve 404
+ok 35 - 35 ruta inexistente devuelve 404
+# Subtest: 36 raíz entrega interfaz
+ok 36 - 36 raíz entrega interfaz # SKIP test name does not match pattern
+# Subtest: 37 JavaScript de interfaz se publica
+ok 37 - 37 JavaScript de interfaz se publica # SKIP test name does not match pattern
+# Subtest: 38 creación declara JSON
+ok 38 - 38 creación declara JSON # SKIP test name does not match pattern
+# Subtest: 39 lista conserva el orden de alta
+ok 39 - 39 lista conserva el orden de alta # SKIP test name does not match pattern
+# Subtest: 40 acepta 100 emojis
+ok 40 - 40 acepta 100 emojis # SKIP test name does not match pattern
+# Subtest: 41 rechaza 101 emojis
+ok 41 - 41 rechaza 101 emojis # SKIP test name does not match pattern
+# Subtest: 42 rechaza tab exterior
+ok 42 - 42 rechaza tab exterior # SKIP test name does not match pattern
+# Subtest: 43 rechaza salto exterior
+ok 43 - 43 rechaza salto exterior # SKIP test name does not match pattern
+# Subtest: 44 rechaza stock nulo
+ok 44 - 44 rechaza stock nulo # SKIP test name does not match pattern
+# Subtest: 45 rechaza objeto vacío
+ok 45 - 45 rechaza objeto vacío # SKIP test name does not match pattern
+# Subtest: 46 instancias empiezan aisladas
+ok 46 - 46 instancias empiezan aisladas # SKIP test name does not match pattern
+# Subtest: 47 rechazo posterior conserva producto previo
+ok 47 - 47 rechazo posterior conserva producto previo # SKIP test name does not match pattern
+# Subtest: 48 no acepta método PUT
+ok 48 - 48 no acepta método PUT # SKIP test name does not match pattern
+# Subtest: 49 salud no equivale a aceptación funcional
+ok 49 - 49 salud no equivale a aceptación funcional # SKIP test name does not match pattern
+# Subtest: 50 URL de salud no admite solo POST
+ok 50 - 50 URL de salud no admite solo POST # SKIP test name does not match pattern
+# Subtest: 51 validar acepta borde inferior
+ok 51 - 51 validar acepta borde inferior # SKIP test name does not match pattern
+# Subtest: 52 validar acepta borde superior
+ok 52 - 52 validar acepta borde superior # SKIP test name does not match pattern
+# Subtest: 53 validar no recorta silenciosamente
+ok 53 - 53 validar no recorta silenciosamente # SKIP test name does not match pattern
+# Subtest: 54 validar rechaza longitud cero
+ok 54 - 54 validar rechaza longitud cero # SKIP test name does not match pattern
+# Subtest: 55 validar rechaza Infinity
+ok 55 - 55 validar rechaza Infinity # SKIP test name does not match pattern
+# Subtest: 56 validar rechaza NaN
+ok 56 - 56 validar rechaza NaN # SKIP test name does not match pattern
+# Subtest: 57 umbral ausente es cinco
+ok 57 - 57 umbral ausente es cinco # SKIP test name does not match pattern
+# Subtest: 58 umbral uno es válido
+ok 58 - 58 umbral uno es válido # SKIP test name does not match pattern
+# Subtest: 59 umbral vacío es inválido
+ok 59 - 59 umbral vacío es inválido # SKIP test name does not match pattern
+# Subtest: 60 umbral exponencial es inválido
+ok 60 - 60 umbral exponencial es inválido # SKIP test name does not match pattern
+# Subtest: 61 umbral con espacio es inválido
+ok 61 - 61 umbral con espacio es inválido # SKIP test name does not match pattern
+# Subtest: 62 umbral repetido es inválido
+ok 62 - 62 umbral repetido es inválido # SKIP test name does not match pattern
+# Subtest: 63 máximo publicado es exacto
+ok 63 - 63 máximo publicado es exacto # SKIP test name does not match pattern
+# Subtest: 64 interfaz inicia con umbral tres
+ok 64 - 64 interfaz inicia con umbral tres # SKIP test name does not match pattern
+# Subtest: 65 interfaz conserva el control Solo stock bajo
+ok 65 - 65 interfaz conserva el control Solo stock bajo # SKIP test name does not match pattern
