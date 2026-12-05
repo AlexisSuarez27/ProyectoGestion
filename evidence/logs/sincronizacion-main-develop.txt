@@ -1,0 +1,17 @@
+$ git log --oneline --graph --decorate -6
+*   03e48c2 (HEAD -> develop, origin/main, origin/develop) Merge pull request #4 from AlexisSuarez27/develop
+|\
+| * e2db27f Merge pull request #3 from AlexisSuarez27/feature/chg-002-nombre-y-limpieza
+|/|
+| * 6fd30d7 (origin/feature/chg-002-nombre-y-limpieza) docs: acta, manifiesto con hashes, declaraciones por integrante, matriz corregida y evidencias clasificadas
+| * 8c7d0ea chore: LF forzado, .gitignore, promote.sh con verificacion de IDs y renombre a inventario-maven
+| * c839737 feat(CHG-002): recortar espacios externos del nombre y retirar alias /equipos
+|/
+* d8f573a (tag: LB-PP1) Fix CRLF line endings in build-artifact.sh
+
+$ git rev-parse develop origin/develop origin/main
+03e48c29829bcedcbad784b34061a5441cbdc9b2
+03e48c29829bcedcbad784b34061a5441cbdc9b2
+03e48c29829bcedcbad784b34061a5441cbdc9b2
+
+Sincronización main -> develop con git merge --ff-only origin/main y git push origin develop (VM Ubuntu, 2026-12-05). develop no se eliminó.

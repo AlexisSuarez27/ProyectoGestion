@@ -18,13 +18,13 @@
   "image_id_canonico": "sha256:73cb43671aaa0bdb0335c0161edd093684f788baefdbfb19d9a746c1ab04c566",
   "image_id_archivo": "evidence/logs/image-id.txt",
   "resultado_local": "npm ci; npm run check; npm test: 65 pass, 0 fail (incluye CHG-002)",
-  "aprobacion": "PR #1 y #2 fusionados por su autor (Jorge Suárez Valarezo) sin revisión independiente; decisión docente pendiente",
+  "aprobacion": "LB-PP1: PR #1 y #2 fusionados por su autor (Jorge Suárez Valarezo) sin revisión independiente; decisión docente pendiente. CHG-002: PR #3 y #4 aprobados por Alex García Herrera (alexjosephga6), distinto del autor, el 2026-12-05",
   "no_disponible": [
     "log npm test del starter 9050fe9",
     "log rojo real del 404 intencional",
     "log verde del commit de 63 pruebas"
   ],
-  "nota": "Los hashes corresponden a los archivos de esta entrega. Respecto al commit d8f573a cambian src/app.js y test/api.test.js (CHG-002), además de documentación, .gitattributes, .gitignore, promote.sh y el renombrado inventory-maven → inventario-maven; public/ y package*.json no cambian.",
+  "nota": "Los hashes corresponden a los archivos de esta entrega. El código (src/, test/, public/, package*.json) es el de main en 03e48c2; LB-PP1 se identifica con el commit d8f573a (etiqueta LB-PP1) y su evidencia de staging y producción (evidence/logs, evidence/health) no cubre CHG-002. CHG-002 tiene CI en la ejecución #14 (run_id 47554827080) y promoción propia en evidence/chg002/. Esta entrega incluye además un cierre documental posterior a 03e48c2 (actas, manifiesto, declaraciones, evidencias de CHG-002).",
   "ec": {
     "EC-REQ-01": {
       "docs/ers.md": "6b1ef34d32dd9e52f33c831d4cb1422d197f8d1426b19a5c071444f9c343cad9"
@@ -67,25 +67,25 @@
       "docs/catalogo-ec.md": "ca4bd06e206e4eaa60b127e0dc89d2d419e7cf232812b745d8c1726898893871"
     },
     "EC-PLAN-01": {
-      "docs/plan-gcs.md": "d8dfd434350ebcae49317aed98ea78e0017a0e2f4949c3134471c089d3fe1292"
+      "docs/plan-gcs.md": "acbe90e1c4637b580eb8a304c33f40b77b22446fb71bb3fa6353497f5fac22b3"
     },
     "EC-CHG-001": {
       "docs/chg-001.md": "d073805341d211d2eae0cb269eae51479caf462e88d925af8a194a4b2c25e9a8"
     },
     "EC-CHG-002": {
-      "docs/chg-002.md": "c75e028d0a160befadf09ecee800fbb402d180f400d408d0dbb0f1621118ad7b"
+      "docs/chg-002.md": "02054bbda7497e47d069a9bbd44642ca9315fda6edf15a1e27c9f0145a661f80"
     },
     "EC-MAT-01": {
-      "docs/matriz-rf-prueba-resultado.md": "9eb5802395a2cbc45dbef6bed4e4946a1ddf29ff9abf81e824efbd1c1b96fd16"
+      "docs/matriz-rf-prueba-resultado.md": "44574d8a9dc010d869056eb479743218006b15d7cf3ff6b957683e1256e2f2d2"
     },
     "EC-ACTA-01": {
-      "docs/acta-revision-lb-pp1.md": "917425258be65b0bade685df8edbf09e28e03e5311328c52b4b6602b410f6a35"
+      "docs/acta-revision-lb-pp1.md": "bad26ea2edfe124d7a7be238d46ec4bfa5334c6e848a0b83e43ade7ce0d53bfd"
     },
     "EC-PROC-01": {
-      "docs/procedimiento-pr-y-ci.md": "b20c2adefd4eda84fa690fb04d3dde0c038823728f59e1229c4ab08cafacddb6"
+      "docs/procedimiento-pr-y-ci.md": "66d20c7a9852c469d47585259c34aa5b3c2142cc7c54eebf5103c3b44d9f5c63"
     },
     "EC-DEP-02": {
-      "docs/promocion-y-recuperacion.md": "0116ec31c7eb53ae76b1447818d1065c70969718740b16143a34743086e42a3c"
+      "docs/promocion-y-recuperacion.md": "ac3e6e95507ab156833c58c6e116c1e04ec9f4558abcec48515bc7c2f19fedc5"
     }
   },
   "artefacto_origen": "tar descargado del artefacto de la ejecución #6 de GitHub Actions",
@@ -96,6 +96,45 @@
       "src/app.js",
       "test/api.test.js"
     ],
-    "estado": "pendiente de commit, PR, CI y promoción; no cubierto por run_id 47482732996 ni por los recibos"
-  }
+    "pr_feature_develop": "https://github.com/AlexisSuarez27/ProyectoGestion/pull/3",
+    "merge_commit_develop": "e2db27f",
+    "checks_pr3": "12 en verde",
+    "pr_develop_main": "https://github.com/AlexisSuarez27/ProyectoGestion/pull/4",
+    "merge_commit_main": "03e48c2",
+    "checks_pr4": "6 en verde",
+    "revisor": "Alex García Herrera (alexjosephga6)",
+    "fecha_aprobacion": "2026-12-05",
+    "pendiente": [
+      "rollback de CHG-002 (no probado)"
+    ],
+    "capturas": [
+      "evidence/capturas/pr3-fusionado-con-revision.png",
+      "evidence/capturas/pr4-develop-main-fusionado.png",
+      "evidence/capturas/ejecucion14.png",
+      "evidence/chg002/staging-umbral3.png",
+      "evidence/chg002/staging-umbral1.png",
+      "evidence/chg002/prod-umbral3.png",
+      "evidence/chg002/prod-umbral1.png"
+    ],
+    "run_id_push_main": "47554827080",
+    "url_actions_push_main": "https://github.com/AlexisSuarez27/ProyectoGestion/actions/runs/47554827080",
+    "sincronizacion_main_develop": "realizada con git merge --ff-only; develop, origin/develop y origin/main en 03e48c29829bcedcbad784b34061a5441cbdc9b2 (evidence/logs/sincronizacion-main-develop.txt)",
+    "promocion": {
+      "fecha": "2026-12-05",
+      "artefacto": "inventario-03e48c29829bcedcbad784b34061a5441cbdc9b2.tar",
+      "origen": "artefacto de la ejecución #14 de GitHub Actions",
+      "tar_sha256": "3f8cecdeaaa55d7234ae3f92879c1702eaee1fb5548accfe87a0bd1f3b0a1cae",
+      "image_id": "sha256:51bc0857c07c72b71fc9c3d8c971366d2daf84c69eada699d1d267455cc06807",
+      "runtime_image_id_staging": "sha256:51bc0857c07c72b71fc9c3d8c971366d2daf84c69eada699d1d267455cc06807",
+      "runtime_image_id_produccion": "sha256:51bc0857c07c72b71fc9c3d8c971366d2daf84c69eada699d1d267455cc06807",
+      "contenedores": {
+        "staging": "d5b860dc5e21…",
+        "produccion": "465cced781b1…"
+      },
+      "evidencia": "evidence/chg002/",
+      "ficha": "evidence/ficha-promocion.md"
+    }
+  },
+  "run_id_actions_chg002": "47554827080",
+  "url_actions_chg002": "https://github.com/AlexisSuarez27/ProyectoGestion/actions/runs/47554827080"
 }

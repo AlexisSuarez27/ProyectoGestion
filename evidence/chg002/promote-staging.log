@@ -1,0 +1,5 @@
+Loaded image: inventario:03e48c29829bcedcbad784b34061a5441cbdc9b2
+inventario-staging
+d5b860dc5e214b072b2357310c607c66360b753f2c9eab64e26376e5083f078c
+curl: (56) Recv failure: Conexión reinicializada por la máquina remota
+{"estado":"ok","revision":"03e48c29829bcedcbad784b34061a5441cbdc9b2"}

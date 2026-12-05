@@ -1,0 +1,16 @@
+== /health
+{"estado":"ok","revision":"03e48c29829bcedcbad784b34061a5441cbdc9b2"}
+== POST ' Router ' stock 2 (CHG-002: debe recortar el nombre)
+{"id":1,"nombre":"Router","stock":2} [HTTP 201]
+== GET /productos
+[{"id":1,"nombre":"Router","stock":2}]
+== umbral=3 (incluye Router)
+[{"id":1,"nombre":"Router","stock":2}]
+== umbral=1 (excluye Router)
+[]
+== POST inválido (stock texto)
+{"error":"STOCK_INVALIDO","mensaje":"stock debe ser un entero entre 0 y 2147483647, sin coerción."} [HTTP 400]
+== GET /productos (sin cambios)
+[{"id":1,"nombre":"Router","stock":2}]
+== alias retirado: GET /equipos (debe ser 404)
+{"error":"NO_ENCONTRADO"} [HTTP 404]
