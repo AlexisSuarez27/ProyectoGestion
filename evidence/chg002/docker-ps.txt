@@ -1,0 +1,2 @@
+inventario-produccion  inventario:03e48c29829bcedcbad784b34061a5441cbdc9b2  0.0.0.0:3002->3001/tcp, [::]:3002->3001/tcp
+inventario-staging  inventario:03e48c29829bcedcbad784b34061a5441cbdc9b2  0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp

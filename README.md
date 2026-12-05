@@ -31,8 +31,8 @@ La interfaz empieza con umbral 3. Cree `Router` con stock 2, consulte y active *
 
 ## Estado de evidencias
 
-La referencia entregada contiene 65 pruebas. Ejecute siempre `npm ci`, `npm run check` y `npm test` en la versión exacta que se vaya a entregar. El workflow está en `.github/workflows/ci.yml`. Las evidencias de VM Ubuntu/Docker se clasifican en `evidence/acta-evidencias.md`; los elementos que no existen (log del starter, rojo real del 404, verde de 63 pruebas) figuran como **No disponible**, y los PR #1 y #2 fueron fusionados por su autor sin revisión independiente.
+La referencia entregada contiene 65 pruebas. Ejecute siempre `npm ci`, `npm run check` y `npm test` en la versión exacta que se vaya a entregar. El workflow está en `.github/workflows/ci.yml`. Las evidencias de VM Ubuntu/Docker se clasifican en `evidence/acta-evidencias.md`; los elementos que no existen (log del starter, rojo real del 404, verde de 63 pruebas) figuran como **No disponible**, y los PR #1 y #2 fueron fusionados por su autor sin revisión independiente (los PR #3 y #4, de CHG-002, sí fueron revisados por otro integrante).
 
-Cambio posterior a la línea base: CHG-002 (recorte de nombre y retiro de alias `/equipos`), pendiente de commit, CI y promoción. Ver `docs/chg-002.md`.
+Cambio posterior a la línea base: CHG-002 (recorte de nombre y retiro de alias `/equipos`), fusionado en `develop` y `main` con revisión independiente (PR #3 y #4); CI del push a `main` en verde (ejecución #14, `run_id` 47554827080, commit `03e48c2`); `develop` ya sincronizado con `main` (`03e48c2`); artefacto de la ejecución #14 promovido a staging y producción del laboratorio (`evidence/chg002/`, sin prueba de rollback de este cambio). Ver `docs/chg-002.md`.
 
 La documentación de requisitos, cambio, configuración, línea base y promoción está en [`docs/`](docs/). El módulo Maven en `inventario-maven/` es independiente: no inicia ni reemplaza la API Node.

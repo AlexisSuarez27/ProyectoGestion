@@ -11,7 +11,7 @@ Equipo de cuatro integrantes: Jorge Suárez Valarezo, Alberto Solís Pino, Alex 
 | Alex García Herrera | verificación | revisión cruzada/documentación | análisis/configuración | interfaz, diseño, contrato, manual |
 | Nicole Lema Yaguari | revisión cruzada/documentación | análisis/configuración | implementación | pruebas, matriz, módulo Maven |
 
-Nota: la actividad describe equipos de tres. El equipo es de cuatro; esta distribución debe ser confirmada por el docente (**pendiente de confirmación**). Los cuatro revisan el conjunto y pueden explicar un alta válida, un rechazo y una decisión. Cada integrante entrega copia completa y su propia declaración (`docs/declaraciones/`).
+Nota: la actividad describe equipos de tres; el equipo trabaja con cuatro integrantes y la cuarta persona actúa como revisión cruzada y documentación. Los cuatro revisan el conjunto y pueden explicar un alta válida, un rechazo y una decisión. Cada integrante entrega copia completa y su propia declaración (`docs/declaraciones/`).
 
 ## Flujo y control de cambios
 
@@ -22,4 +22,4 @@ Nota: la actividad describe equipos de tres. El equipo es de cuatro; esta distri
 5. Elegir el artefacto del push de main, promover sin reconstruir a staging (3001) y luego producción (3002); probar operaciones y rollback, restaurando la versión aceptada.
 6. Sincronizar main → develop con PR si difiere o `git merge --ff-only main` si solo falta el merge commit.
 
-Toda solicitud funcional o técnica se registra, analiza, decide y conserva la versión anterior. No toda solicitud se acepta. Una revisión no realizada se registra como límite; nunca se declara un Approve inexistente. Registro real: los PR #1 y #2 no tuvieron revisión independiente (ver `docs/procedimiento-pr-y-ci.md`).
+Toda solicitud funcional o técnica se registra, analiza, decide y conserva la versión anterior. No toda solicitud se acepta. Una revisión no realizada se registra como límite; nunca se declara un Approve inexistente. Registro real: los PR #1 y #2 no tuvieron revisión independiente; los PR #3 y #4 (CHG-002) fueron revisados por Alex García Herrera (ver `docs/procedimiento-pr-y-ci.md`).

@@ -13,7 +13,11 @@
 | Verde de 63 pruebas (commit API) | — | **No disponible** | Sin log separado |
 | Verde de 65 pruebas | `evidence/logs/test-verde-completo.log` | Real | 65 pass / 0 fail |
 | GitHub Actions `#6` | `evidence/capturas/ejecucion6.png` | Real | `run_id` `47482732996`, commit `d8f573a`, 3 jobs en verde |
-| PR #1 y #2 | `evidence/capturas/PR1y2.png` | Real con limitación | Autor y fusión por Jorge Suárez Valarezo; "Review required"; sin revisión independiente |
+| PR #1 y #2 | `evidence/capturas/PR1y2.png` | Real con limitación | PR #1 y #2: autor y fusión por Jorge Suárez Valarezo; "Review required"; sin revisión independiente |
+| PR #3 y #4 (CHG-002) | `evidence/capturas/pr3-fusionado-con-revision.png`, `evidence/capturas/pr4-develop-main-fusionado.png` | Real | Revisión independiente de Alex García Herrera (`alexjosephga6`); merge commits `e2db27f` y `03e48c2`; checks en verde |
+| Promoción de CHG-002 a staging y producción (`03e48c2`) | `evidence/chg002/recibo-staging.json`, `recibo-produccion.json`, `promote-staging.log`, `promote-produccion.log`, `operaciones-staging.log`, `operaciones-produccion.log`, `docker-ps.txt`, `image-id.txt`, `tar-sha256.txt`, `artifact-ref.txt`, `staging-umbral3.png`, `staging-umbral1.png`, `prod-umbral3.png`, `prod-umbral1.png` | Real | Mismo `runtime_image_id` en ambos entornos; recibos generados con la versión corregida de `promote.sh` (incluyen `artifact_image_id`); `curl: (56)` inicial mientras arrancaba el servicio; rollback de CHG-002 no probado |
+| CI del push a `main` (ejecución #14) | `evidence/capturas/ejecucion14.png` | Real | `run_id` `47554827080`, commit `03e48c2`, 3 jobs en verde |
+| Sincronización `main` → `develop` | `evidence/logs/sincronizacion-main-develop.txt` | Real | `develop`, `origin/develop` y `origin/main` en `03e48c2` |
 | Identidad del artefacto | `evidence/logs/ids-artefacto.txt`, `tar-sha256.txt`, `image-id.txt`, `artifact-ref.txt` | Real | Tar descargado del artefacto de la ejecución `#6` de GitHub Actions |
 | Promoción a staging (3001) | `evidence/health/recibo-staging.json`, `health-staging.json`, `evidence/logs/promote-staging.log`, `operaciones-staging.log`, `docker-ps-staging.txt` | Real | Recibo de versión previa del script (sin `artifact_image_id`) |
 | Promoción a producción (3002) | `evidence/health/recibo-produccion.json`, `health-produccion.json`, `evidence/logs/promote-produccion.log`, `operaciones-produccion.log`, `docker-ps-produccion.txt` | Real | Mismo `runtime_image_id` que staging; los logs terminan con `curl: (56)` en el primer intento, antes de que el servicio estuviera listo |
@@ -24,8 +28,8 @@
 | `infra/promote.sh` entregado | `infra/promote.sh` | Versión corregida posterior | Verifica la relación de IDs y escribe `artifact_image_id`; no es el script que generó los recibos históricos |
 | Jenkins + Maven (PP2) | `Jenkinsfile`, `inventario-maven/` | No aplica en PP1 | Maven corrió solo como job de CI; no se ejecutó localmente en esta revisión |
 
-| CHG-002 (recorte de nombre, sin alias) | `docs/chg-002.md`, `src/app.js`, `test/api.test.js` | Reejecución local, sin CI/promoción | 65 pass local; no cubierto por run `47482732996` ni por los recibos de staging/producción |
+| CHG-002 (recorte de nombre, sin alias) | `docs/chg-002.md`, `src/app.js`, `test/api.test.js` | Real (PR, CI y promoción) | 65 pass local; CI de los PR #3 y #4 en verde; CI del push a `main`: ejecución #14, `run_id` `47554827080`, commit `03e48c2`, 3 jobs en verde (`evidence/capturas/ejecucion14.png`); sincronización `main` → `develop` realizada con `--ff-only` (`evidence/logs/sincronizacion-main-develop.txt`: los tres refs en `03e48c2`); promoción a staging/producción evidenciada en `evidence/chg002/`; los recibos de `evidence/health/` corresponden a `d8f573a` |
 
 ## Conclusión
 
-Las ejecuciones de CI, promoción, rollback y aceptación visual están respaldadas por logs y capturas del equipo. Los puntos marcados **No disponible** y la falta de revisión independiente en los PR son límites abiertos y no se presentan como éxito.
+Las ejecuciones de CI, promoción, rollback y aceptación visual están respaldadas por logs y capturas del equipo. Los puntos marcados **No disponible** y la falta de revisión independiente en los PR #1 y #2 son límites abiertos y no se presentan como éxito.

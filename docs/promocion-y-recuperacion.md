@@ -9,3 +9,7 @@ En cada entorno compruebe `/health` con la revisión exacta y operaciones críti
 Para rollback, cargue el tar de la imagen aceptada anterior y promuévalo en el mismo puerto; repita salud y operación. Luego restaure la imagen aprobada actual. El rollback de código no recupera memoria ni revierte datos de otro proceso, porque los datos son volátiles.
 
 `infra/promote.sh` (versión actual) verifica que el contenedor use la imagen cargada del tar, compara con `image-id.txt` normalizando el prefijo `sha256:` y escribe `artifact_image_id`, `local_image_id`, `runtime_image_id` y la relación en el recibo. Los recibos históricos de `evidence/health/` se generaron con una versión anterior del script y solo contienen `artefacto` y `runtime_image_id`.
+
+## Promoción de CHG-002
+
+El artefacto de la ejecución #14 (`03e48c2`) se promovió el 2026-12-05 a staging y producción de laboratorio con la versión corregida de `infra/promote.sh`; sus recibos (`evidence/chg002/recibo-*.json`) sí incluyen `artifact_image_id`. No se probó rollback de CHG-002.
