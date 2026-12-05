@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.zip
+*.tar
+.npm/
+coverage/
+target/
+/image-id.txt
+/artifact-ref.txt
+/recibo-*.json
+.DS_Store
