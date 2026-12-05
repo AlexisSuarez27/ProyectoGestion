@@ -7,3 +7,5 @@ El recibo escribe `runtime_image_id` obtenido de Docker. Ese identificador local
 En cada entorno compruebe `/health` con la revisión exacta y operaciones críticas: POST Router/2, GET lista, `?umbral=3`, `?umbral=1` y un 400 que no modifique lista. Anote SHA, run_id, artefacto, digest, runtime_image_id, puertos y resultados en `docs/evidencias/`.
 
 Para rollback, cargue el tar de la imagen aceptada anterior y promuévalo en el mismo puerto; repita salud y operación. Luego restaure la imagen aprobada actual. El rollback de código no recupera memoria ni revierte datos de otro proceso, porque los datos son volátiles.
+
+`infra/promote.sh` (versión actual) verifica que el contenedor use la imagen cargada del tar, compara con `image-id.txt` normalizando el prefijo `sha256:` y escribe `artifact_image_id`, `local_image_id`, `runtime_image_id` y la relación en el recibo. Los recibos históricos de `evidence/health/` se generaron con una versión anterior del script y solo contienen `artefacto` y `runtime_image_id`.

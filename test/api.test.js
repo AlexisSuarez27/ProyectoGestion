@@ -21,7 +21,7 @@ test('05 el listado conserva un alta', () => conServidor(async (b) => { await cr
 test('06 acepta stock cero', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'Cable', stock: 0 })).status, 201)));
 test('07 acepta stock máximo', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'Servidor', stock: MAX_STOCK })).status, 201)));
 test('08 rechazo no agrega al inventario', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 1 }); await crear(b, { nombre: '', stock: 2 }); assert.equal((await api(b, '/productos')).body.length, 1); }));
-test('09 rechaza nombre con espacio inicial', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: ' Router', stock: 2 })).body.error, 'NOMBRE_INVALIDO')));
+test('09 recorta espacio inicial y acepta', () => conServidor(async (b) => { const r = await crear(b, { nombre: ' Router', stock: 2 }); assert.equal(r.status, 201); assert.equal(r.body.nombre, 'Router'); }));
 test('10 rechaza nombre solo espacios', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '   ', stock: 2 })).status, 400)));
 test('11 rechaza nombre numérico', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 7, stock: 2 })).status, 400)));
 test('12 rechaza 101 puntos Unicode', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'a'.repeat(101), stock: 2 })).status, 400)));
@@ -54,8 +54,8 @@ test('38 creación declara JSON', () => conServidor(async (b) => assert.match((a
 test('39 lista conserva el orden de alta', () => conServidor(async (b) => { await crear(b, { nombre: 'A', stock: 1 }); await crear(b, { nombre: 'B', stock: 2 }); assert.deepEqual((await api(b, '/productos')).body.map((x) => x.nombre), ['A', 'B']); }));
 test('40 acepta 100 emojis', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '😀'.repeat(100), stock: 1 })).status, 201)));
 test('41 rechaza 101 emojis', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '😀'.repeat(101), stock: 1 })).status, 400)));
-test('42 rechaza tab exterior', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: '\tA', stock: 1 })).status, 400)));
-test('43 rechaza salto exterior', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A\n', stock: 1 })).status, 400)));
+test('42 recorta tab exterior', () => conServidor(async (b) => { const r = await crear(b, { nombre: '\tA', stock: 1 }); assert.equal(r.status, 201); assert.equal(r.body.nombre, 'A'); }));
+test('43 recorta salto exterior', () => conServidor(async (b) => { const r = await crear(b, { nombre: 'A\n', stock: 1 }); assert.equal(r.status, 201); assert.equal(r.body.nombre, 'A'); }));
 test('44 rechaza stock nulo', () => conServidor(async (b) => assert.equal((await crear(b, { nombre: 'A', stock: null })).status, 400)));
 test('45 rechaza objeto vacío', () => conServidor(async (b) => assert.equal((await crear(b, {})).status, 400)));
 test('46 instancias empiezan aisladas', async () => { const a = await servidor(); const b = await servidor(); try { await crear(a.base, { nombre: 'A', stock: 1 }); assert.deepEqual((await api(b.base, '/productos')).body, []); } finally { await a.close(); await b.close(); } });
@@ -66,7 +66,7 @@ test('50 URL de salud no admite solo POST', () => conServidor(async (b) => { con
 
 test('51 validar acepta borde inferior', () => assert.equal(validarEquipo({ nombre: 'A', stock: 0 }).value.stock, 0));
 test('52 validar acepta borde superior', () => assert.equal(validarEquipo({ nombre: 'A', stock: MAX_STOCK }).value.stock, MAX_STOCK));
-test('53 validar no recorta silenciosamente', () => assert.ok(validarEquipo({ nombre: ' A', stock: 1 }).error));
+test('53 validar recorta espacios exteriores', () => assert.equal(validarEquipo({ nombre: ' A ', stock: 1 }).value.nombre, 'A'));
 test('54 validar rechaza longitud cero', () => assert.ok(validarEquipo({ nombre: '', stock: 1 }).error));
 test('55 validar rechaza Infinity', () => assert.ok(validarEquipo({ nombre: 'A', stock: Infinity }).error));
 test('56 validar rechaza NaN', () => assert.ok(validarEquipo({ nombre: 'A', stock: NaN }).error));

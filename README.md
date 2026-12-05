@@ -1,5 +1,7 @@
 # Inventario de equipos tecnológicos — PP1
 
+Trabajo del equipo: Jorge Suárez Valarezo, Alberto Solís Pino, Alex García Herrera y Nicole Lema Yaguari.
+
 Aplicación de laboratorio para registrar y consultar equipos tecnológicos. No tiene base de datos: cada proceso empieza con memoria vacía y un reinicio, despliegue o rollback no recupera registros anteriores.
 
 ## Ejecución limpia
@@ -23,12 +25,14 @@ Abra `http://127.0.0.1:3001`. Para la VM Ubuntu, use `PORT=3001` en staging y `P
 | `GET /productos` | `200 []`; devuelve todos los productos registrados. |
 | `GET /productos/stock-bajo?umbral=N` | `200 []`; devuelve los productos con `stock ≤ N`. Sin umbral usa 5. |
 
-`nombre` debe ser string, sin espacios exteriores y de 1–100 puntos de código Unicode. `stock` es un número entero JSON, sin coerción, entre 0 y 2147483647. El umbral acepta solo una representación decimal canónica en ese rango. Se rechazan cadenas numéricas, negativos, decimales, repetidos y excedentes sin cambiar el estado.
+`nombre` debe ser string; se recortan los espacios exteriores y el resultado debe tener 1–100 puntos de código Unicode (`" Router "` se guarda como `Router`; vacío o solo espacios se rechaza). `stock` es un número entero JSON, sin coerción, entre 0 y 2147483647. El umbral acepta solo una representación decimal canónica en ese rango. Se rechazan cadenas numéricas, negativos, decimales, repetidos y excedentes sin cambiar el estado.
 
 La interfaz empieza con umbral 3. Cree `Router` con stock 2, consulte y active **Solo stock bajo**: con umbral 3 permanece; con 1 desaparece. La validación visual no reemplaza la del servidor.
 
 ## Estado de evidencias
 
-La referencia entregada contiene 65 pruebas. Ejecute siempre `npm ci`, `npm run check` y `npm test` en la versión exacta que se vaya a entregar. El workflow de GitHub Actions está incluido en `.github/workflows/ci.yml` y las evidencias de VM Ubuntu/Docker se clasifican en `evidence/` como reales, suministradas, corregidas o pendientes.
+La referencia entregada contiene 65 pruebas. Ejecute siempre `npm ci`, `npm run check` y `npm test` en la versión exacta que se vaya a entregar. El workflow está en `.github/workflows/ci.yml`. Las evidencias de VM Ubuntu/Docker se clasifican en `evidence/acta-evidencias.md`; los elementos que no existen (log del starter, rojo real del 404, verde de 63 pruebas) figuran como **No disponible**, y los PR #1 y #2 fueron fusionados por su autor sin revisión independiente.
 
-La documentación de requisitos, cambio, configuración, línea base y promoción está en [`docs/`](docs/). El módulo Maven en `inventory-maven/` es independiente: no inicia ni reemplaza la API Node.
+Cambio posterior a la línea base: CHG-002 (recorte de nombre y retiro de alias `/equipos`), pendiente de commit, CI y promoción. Ver `docs/chg-002.md`.
+
+La documentación de requisitos, cambio, configuración, línea base y promoción está en [`docs/`](docs/). El módulo Maven en `inventario-maven/` es independiente: no inicia ni reemplaza la API Node.

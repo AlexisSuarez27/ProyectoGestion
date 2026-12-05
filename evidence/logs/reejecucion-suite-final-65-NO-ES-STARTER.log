@@ -1,0 +1,339 @@
+
+> inventario-equipos-tecnologicos@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: 01 salud informa revisión
+ok 1 - 01 salud informa revisión
+  ---
+  duration_ms: 192.244541
+  ...
+# Subtest: 02 listado vacío devuelve arreglo
+ok 2 - 02 listado vacío devuelve arreglo
+  ---
+  duration_ms: 33.079284
+  ...
+# Subtest: 03 crea Router con 201
+ok 3 - 03 crea Router con 201
+  ---
+  duration_ms: 36.689428
+  ...
+# Subtest: 04 los identificadores son consecutivos
+ok 4 - 04 los identificadores son consecutivos
+  ---
+  duration_ms: 46.846575
+  ...
+# Subtest: 05 el listado conserva un alta
+ok 5 - 05 el listado conserva un alta
+  ---
+  duration_ms: 24.683515
+  ...
+# Subtest: 06 acepta stock cero
+ok 6 - 06 acepta stock cero
+  ---
+  duration_ms: 18.44149
+  ...
+# Subtest: 07 acepta stock máximo
+ok 7 - 07 acepta stock máximo
+  ---
+  duration_ms: 24.855702
+  ...
+# Subtest: 08 rechazo no agrega al inventario
+ok 8 - 08 rechazo no agrega al inventario
+  ---
+  duration_ms: 23.12422
+  ...
+# Subtest: 09 rechaza nombre con espacio inicial
+ok 9 - 09 rechaza nombre con espacio inicial
+  ---
+  duration_ms: 12.643742
+  ...
+# Subtest: 10 rechaza nombre solo espacios
+ok 10 - 10 rechaza nombre solo espacios
+  ---
+  duration_ms: 16.83807
+  ...
+# Subtest: 11 rechaza nombre numérico
+ok 11 - 11 rechaza nombre numérico
+  ---
+  duration_ms: 7.382954
+  ...
+# Subtest: 12 rechaza 101 puntos Unicode
+ok 12 - 12 rechaza 101 puntos Unicode
+  ---
+  duration_ms: 9.996203
+  ...
+# Subtest: 13 rechaza cuerpo nulo
+ok 13 - 13 rechaza cuerpo nulo
+  ---
+  duration_ms: 26.358209
+  ...
+# Subtest: 14 rechaza arreglos
+ok 14 - 14 rechaza arreglos
+  ---
+  duration_ms: 11.939061
+  ...
+# Subtest: 15 rechaza cadena numérica
+ok 15 - 15 rechaza cadena numérica
+  ---
+  duration_ms: 17.886867
+  ...
+# Subtest: 16 rechaza stock negativo
+ok 16 - 16 rechaza stock negativo
+  ---
+  duration_ms: 5.792619
+  ...
+# Subtest: 17 rechaza stock decimal
+ok 17 - 17 rechaza stock decimal
+  ---
+  duration_ms: 5.350339
+  ...
+# Subtest: 18 rechaza stock excedido
+ok 18 - 18 rechaza stock excedido
+  ---
+  duration_ms: 10.14301
+  ...
+# Subtest: 19 rechaza stock booleano
+ok 19 - 19 rechaza stock booleano
+  ---
+  duration_ms: 6.307965
+  ...
+# Subtest: 20 rechaza stock ausente
+ok 20 - 20 rechaza stock ausente
+  ---
+  duration_ms: 5.281845
+  ...
+# Subtest: 21 rechaza JSON malformado
+ok 21 - 21 rechaza JSON malformado
+  ---
+  duration_ms: 7.560951
+  ...
+# Subtest: 22 umbral predeterminado incluye cinco
+ok 22 - 22 umbral predeterminado incluye cinco
+  ---
+  duration_ms: 10.477985
+  ...
+# Subtest: 23 umbral predeterminado excluye seis
+ok 23 - 23 umbral predeterminado excluye seis
+  ---
+  duration_ms: 12.749957
+  ...
+# Subtest: 24 umbral cero incluye cero
+ok 24 - 24 umbral cero incluye cero
+  ---
+  duration_ms: 13.548997
+  ...
+# Subtest: 25 umbral tres incluye Router dos
+ok 25 - 25 umbral tres incluye Router dos
+  ---
+  duration_ms: 11.223597
+  ...
+# Subtest: 26 umbral uno excluye Router dos
+ok 26 - 26 umbral uno excluye Router dos
+  ---
+  duration_ms: 19.079242
+  ...
+# Subtest: 27 acepta umbral máximo
+ok 27 - 27 acepta umbral máximo
+  ---
+  duration_ms: 19.089354
+  ...
+# Subtest: 28 rechaza cero con relleno
+ok 28 - 28 rechaza cero con relleno
+  ---
+  duration_ms: 11.905398
+  ...
+# Subtest: 29 rechaza signo más
+ok 29 - 29 rechaza signo más
+  ---
+  duration_ms: 20.957804
+  ...
+# Subtest: 30 rechaza umbral decimal
+ok 30 - 30 rechaza umbral decimal
+  ---
+  duration_ms: 24.685053
+  ...
+# Subtest: 31 rechaza umbral negativo
+ok 31 - 31 rechaza umbral negativo
+  ---
+  duration_ms: 6.868727
+  ...
+# Subtest: 32 rechaza umbral repetido
+ok 32 - 32 rechaza umbral repetido
+  ---
+  duration_ms: 9.075222
+  ...
+# Subtest: 33 rechaza umbral mayor al máximo
+ok 33 - 33 rechaza umbral mayor al máximo
+  ---
+  duration_ms: 14.771957
+  ...
+# Subtest: 34 parámetros ajenos conservan predeterminado
+ok 34 - 34 parámetros ajenos conservan predeterminado
+  ---
+  duration_ms: 12.584052
+  ...
+# Subtest: 35 ruta inexistente devuelve 404
+ok 35 - 35 ruta inexistente devuelve 404
+  ---
+  duration_ms: 11.057214
+  ...
+# Subtest: 36 raíz entrega interfaz
+ok 36 - 36 raíz entrega interfaz
+  ---
+  duration_ms: 47.316859
+  ...
+# Subtest: 37 JavaScript de interfaz se publica
+ok 37 - 37 JavaScript de interfaz se publica
+  ---
+  duration_ms: 10.597867
+  ...
+# Subtest: 38 creación declara JSON
+ok 38 - 38 creación declara JSON
+  ---
+  duration_ms: 9.664714
+  ...
+# Subtest: 39 lista conserva el orden de alta
+ok 39 - 39 lista conserva el orden de alta
+  ---
+  duration_ms: 12.451069
+  ...
+# Subtest: 40 acepta 100 emojis
+ok 40 - 40 acepta 100 emojis
+  ---
+  duration_ms: 10.452622
+  ...
+# Subtest: 41 rechaza 101 emojis
+ok 41 - 41 rechaza 101 emojis
+  ---
+  duration_ms: 12.099219
+  ...
+# Subtest: 42 rechaza tab exterior
+ok 42 - 42 rechaza tab exterior
+  ---
+  duration_ms: 5.725196
+  ...
+# Subtest: 43 rechaza salto exterior
+ok 43 - 43 rechaza salto exterior
+  ---
+  duration_ms: 11.167721
+  ...
+# Subtest: 44 rechaza stock nulo
+ok 44 - 44 rechaza stock nulo
+  ---
+  duration_ms: 17.675196
+  ...
+# Subtest: 45 rechaza objeto vacío
+ok 45 - 45 rechaza objeto vacío
+  ---
+  duration_ms: 9.564776
+  ...
+# Subtest: 46 instancias empiezan aisladas
+ok 46 - 46 instancias empiezan aisladas
+  ---
+  duration_ms: 8.152004
+  ...
+# Subtest: 47 rechazo posterior conserva producto previo
+ok 47 - 47 rechazo posterior conserva producto previo
+  ---
+  duration_ms: 9.547204
+  ...
+# Subtest: 48 no acepta método PUT
+ok 48 - 48 no acepta método PUT
+  ---
+  duration_ms: 5.874961
+  ...
+# Subtest: 49 salud no equivale a aceptación funcional
+ok 49 - 49 salud no equivale a aceptación funcional
+  ---
+  duration_ms: 7.484273
+  ...
+# Subtest: 50 URL de salud no admite solo POST
+ok 50 - 50 URL de salud no admite solo POST
+  ---
+  duration_ms: 4.749558
+  ...
+# Subtest: 51 validar acepta borde inferior
+ok 51 - 51 validar acepta borde inferior
+  ---
+  duration_ms: 0.565037
+  ...
+# Subtest: 52 validar acepta borde superior
+ok 52 - 52 validar acepta borde superior
+  ---
+  duration_ms: 0.541394
+  ...
+# Subtest: 53 validar no recorta silenciosamente
+ok 53 - 53 validar no recorta silenciosamente
+  ---
+  duration_ms: 0.167202
+  ...
+# Subtest: 54 validar rechaza longitud cero
+ok 54 - 54 validar rechaza longitud cero
+  ---
+  duration_ms: 0.084725
+  ...
+# Subtest: 55 validar rechaza Infinity
+ok 55 - 55 validar rechaza Infinity
+  ---
+  duration_ms: 0.107162
+  ...
+# Subtest: 56 validar rechaza NaN
+ok 56 - 56 validar rechaza NaN
+  ---
+  duration_ms: 0.088692
+  ...
+# Subtest: 57 umbral ausente es cinco
+ok 57 - 57 umbral ausente es cinco
+  ---
+  duration_ms: 0.095903
+  ...
+# Subtest: 58 umbral uno es válido
+ok 58 - 58 umbral uno es válido
+  ---
+  duration_ms: 0.195831
+  ...
+# Subtest: 59 umbral vacío es inválido
+ok 59 - 59 umbral vacío es inválido
+  ---
+  duration_ms: 0.197631
+  ...
+# Subtest: 60 umbral exponencial es inválido
+ok 60 - 60 umbral exponencial es inválido
+  ---
+  duration_ms: 0.125267
+  ...
+# Subtest: 61 umbral con espacio es inválido
+ok 61 - 61 umbral con espacio es inválido
+  ---
+  duration_ms: 0.094377
+  ...
+# Subtest: 62 umbral repetido es inválido
+ok 62 - 62 umbral repetido es inválido
+  ---
+  duration_ms: 0.194149
+  ...
+# Subtest: 63 máximo publicado es exacto
+ok 63 - 63 máximo publicado es exacto
+  ---
+  duration_ms: 0.506447
+  ...
+# Subtest: 64 interfaz inicia con umbral tres
+ok 64 - 64 interfaz inicia con umbral tres
+  ---
+  duration_ms: 0.227053
+  ...
+# Subtest: 65 interfaz conserva el control Solo stock bajo
+ok 65 - 65 interfaz conserva el control Solo stock bajo
+  ---
+  duration_ms: 0.263652
+  ...
+1..65
+# tests 65
+# suites 0
+# pass 65
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1134.068193
