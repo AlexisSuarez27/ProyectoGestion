@@ -13,7 +13,7 @@ function validarEquipo(value) {
   const { nombre, stock } = value;
   if (typeof nombre !== 'string') return { error: ['NOMBRE_INVALIDO', 'nombre debe ser texto.'] };
   const limpio = nombre.trim();
-  if (!limpio || limpio !== nombre || Array.from(limpio).length > 100) return { error: ['NOMBRE_INVALIDO', 'nombre debe tener 1–100 puntos Unicode y no tener espacios externos.'] };
+  if (!limpio || Array.from(limpio).length > 100) return { error: ['NOMBRE_INVALIDO', 'nombre debe tener 1–100 puntos Unicode tras recortar espacios externos.'] };
   if (typeof stock !== 'number' || !Number.isInteger(stock) || stock < 0 || stock > MAX_STOCK) return { error: ['STOCK_INVALIDO', `stock debe ser un entero entre 0 y ${MAX_STOCK}, sin coerción.`] };
   return { value: { nombre: limpio, stock } };
 }
@@ -34,7 +34,7 @@ function createApp({ revision = process.env.REVISION || 'local' } = {}) {
   return async function app(req, res) {
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'GET' && url.pathname === '/health') { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ estado: 'ok', revision })); }
-    if (req.method === 'POST' && (url.pathname === '/productos' || url.pathname === '/equipos')) {
+    if (req.method === 'POST' && url.pathname === '/productos') {
       const cuerpo = await leerJson(req);
       if (cuerpo.error) return error(res, 'JSON_INVALIDO', 'El cuerpo debe ser JSON válido.');
       const validado = validarEquipo(cuerpo.value);
@@ -45,7 +45,7 @@ function createApp({ revision = process.env.REVISION || 'local' } = {}) {
     if (req.method === 'GET' && url.pathname === '/productos') {
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify(equipos));
     }
-    if (req.method === 'GET' && (url.pathname === '/productos/stock-bajo' || url.pathname === '/equipos')) {
+    if (req.method === 'GET' && url.pathname === '/productos/stock-bajo') {
       const umbral = umbralDe(url.searchParams);
       if (umbral.error) return error(res, ...umbral.error);
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify(equipos.filter((equipo) => equipo.stock <= umbral.value)));
