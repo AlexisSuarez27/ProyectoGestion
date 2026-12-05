@@ -1,0 +1,6 @@
+GET /items -> HTTP 404
+GET /productos -> HTTP 404
+GET /products -> HTTP 404
+GET /inventario -> HTTP 404
+GET /api/items -> HTTP 404
+GET /api/productos -> HTTP 404

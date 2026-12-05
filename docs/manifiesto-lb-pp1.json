@@ -1,19 +1,19 @@
 {
   "linea_base": "LB-PP1",
-  "estado": "plantilla: completar solo después de revisión",
-  "sha_main": "PENDIENTE",
-  "run_id_actions": "PENDIENTE",
-  "artefacto": "inventario-PENDIENTE.tar",
-  "image_id_canonico_archivo": "image-id.txt",
+  "estado": "candidato_corregido_pendiente_ci_remoto_y_revision_externa",
+  "sha_main": "PENDIENTE: completar con SHA del repositorio GitHub",
+  "run_id_actions": "PENDIENTE (requiere push a GitHub)",
+  "artefacto": "PENDIENTE: generar desde el SHA de main",
+  "image_id_canonico_archivo": "image-id.txt (generado por build-artifact.sh)",
   "ec": [
     "EC-SRC-01:src/",
     "EC-UI-01:public/",
     "EC-TEST-01:test/",
-    "EC-MAN-01:package.json,package-lock.json",
-    "EC-CI-01:.github/workflows/ci.yml,Jenkinsfile",
+    "EC-MAN-01:package.json,package-lock.json,.env.example",
+    "EC-CI-01:.github/workflows/ci.yml",
     "EC-DEP-01:Dockerfile,infra/",
-    "EC-DOC-01:docs/"
+    "EC-DOC-01:docs/,evidence/"
   ],
-  "resultado_local": "npm ci; npm test: 65 passed",
-  "aprobacion": "PENDIENTE: requiere revisión externa real"
+  "resultado_local": "Referencia corregida: npm run check; npm test: 65 passed",
+  "aprobacion": "PENDIENTE: requiere revisión externa real o registro docente de demostración unipersonal"
 }

@@ -1,16 +1,16 @@
 # EC-REQ-01 — ERS
 
-## RF-01: crear equipo
+## RF-01: crear producto
 
-`POST /equipos` recibe `{nombre,stock}`. Si es válido devuelve 201 y `{id,nombre,stock}`. Nombre: string, `trim` idéntico, 1–100 puntos Unicode. Stock: número entero JSON entre 0 y 2147483647, sin conversión de tipos. Un rechazo devuelve 400 documentado y no agrega registros.
+`POST /productos` recibe `{nombre,stock}`. Si es válido devuelve 201 y `{id,nombre,stock}`. Nombre: string, `trim` idéntico, 1–100 puntos Unicode. Stock: número entero JSON entre 0 y 2147483647, sin conversión de tipos. Un rechazo devuelve 400 documentado y no agrega registros.
 
-## RF-02: listar equipos
+## RF-02: listar productos
 
-`GET /equipos` devuelve siempre 200 y un arreglo, inclusive vacío. Tras un alta válida contiene el elemento; tras un rechazo preserva el estado anterior. La memoria es aislada por instancia y volátil.
+`GET /productos` devuelve siempre 200 y un arreglo con todos los productos registrados, inclusive vacío. Tras un alta válida contiene el elemento; tras un rechazo preserva el estado anterior. La memoria es aislada por instancia y volátil.
 
 ## RF-03: stock bajo e interfaz
 
-`GET /equipos?umbral=N` incluye `stock ≤ N`. La API usa 5 si falta el parámetro; solo admite un entero decimal canónico entre 0 y 2147483647. La interfaz crea/lista y parte con umbral 3. Router/2 aparece a 3 y se excluye a 1.
+`GET /productos/stock-bajo?umbral=N` incluye `stock ≤ N`. La API usa 5 si falta el parámetro; solo admite un entero decimal canónico entre 0 y 2147483647. La interfaz crea/lista y parte con umbral 3. Router/2 aparece a 3 y se excluye a 1.
 
 ## No requisitos y errores
 

@@ -34,7 +34,7 @@ function createApp({ revision = process.env.REVISION || 'local' } = {}) {
   return async function app(req, res) {
     const url = new URL(req.url, 'http://localhost');
     if (req.method === 'GET' && url.pathname === '/health') { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ estado: 'ok', revision })); }
-    if (req.method === 'POST' && url.pathname === '/equipos') {
+    if (req.method === 'POST' && (url.pathname === '/productos' || url.pathname === '/equipos')) {
       const cuerpo = await leerJson(req);
       if (cuerpo.error) return error(res, 'JSON_INVALIDO', 'El cuerpo debe ser JSON válido.');
       const validado = validarEquipo(cuerpo.value);
@@ -42,7 +42,10 @@ function createApp({ revision = process.env.REVISION || 'local' } = {}) {
       const equipo = { id: siguienteId++, ...validado.value }; equipos.push(equipo);
       res.writeHead(201, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify(equipo));
     }
-    if (req.method === 'GET' && url.pathname === '/equipos') {
+    if (req.method === 'GET' && url.pathname === '/productos') {
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify(equipos));
+    }
+    if (req.method === 'GET' && (url.pathname === '/productos/stock-bajo' || url.pathname === '/equipos')) {
       const umbral = umbralDe(url.searchParams);
       if (umbral.error) return error(res, ...umbral.error);
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify(equipos.filter((equipo) => equipo.stock <= umbral.value)));
